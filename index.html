@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171a18"><title>THRONE &amp; DUST — A Crusader's Life</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23171a18'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-size='46' fill='%23c9a86b'%3E%E2%9C%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell" id="game" hidden>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Throne and Dust"><span class="brand-mark">✣</span><span>THRONE <i>&amp;</i> DUST</span></a>
+    <div class="era"><span class="live-dot"></span> THE LEVANT <b>·</b> 1187 AD</div>
+    <div class="top-actions"><button class="icon-btn" id="saveBtn" title="Save game">↧ <span>Save</span></button><button class="icon-btn" id="soundBtn" title="Toggle sound">♫</button><button class="avatar-mini" id="profileBtn">?</button></div>
+  </header>
+  <main class="layout">
+    <aside class="left-rail">
+      <section class="identity-card">
+        <div class="portrait" id="portrait"><span id="portraitInitial">?</span><i class="portrait-star">✦</i></div>
+        <div class="identity-copy"><div class="eyebrow" id="rankLabel">AN UNKNOWN SOUL</div><h1 id="heroName">Wayfarer</h1><div class="origin-line"><span id="originLabel">A wandering soul</span><span class="sep">·</span><span id="ageLabel">Age 22</span></div></div>
+        <button class="dots" id="profileMenu" aria-label="Character menu">···</button>
+      </section>
+      <div class="wealth-strip"><div><span class="coin">✦</span><strong id="goldValue">240</strong><small>DINARS</small></div><div class="wealth-divider"></div><div><span class="renown-icon">⚜</span><strong id="renownValue">0</strong><small>RENOWN</small></div></div>
+      <section class="vitals"><div class="section-cap">CONDITION <span id="conditionText">Fit for the road</span></div><div class="vital-row"><span>Health</span><div class="bar"><i id="healthBar"></i></div><b id="healthText">100</b></div><div class="vital-row"><span>Supplies</span><div class="bar supply"><i id="supplyBar"></i></div><b id="supplyText">8</b></div></section>
+      <div class="nav-label">YOUR LIFE</div>
+      <nav class="side-nav" aria-label="Game sections">
+        <button class="nav-item active" data-view="map"><span class="nav-icon">⌖</span> The Map <span class="nav-arrow">↗</span></button>
+        <button class="nav-item" data-view="life"><span class="nav-icon">⚔</span> A Life for Hire <span class="nav-count" id="jobCount">0</span></button>
+        <button class="nav-item" data-view="market"><span class="nav-icon">◈</span> The Market</button>
+        <button class="nav-item" data-view="court"><span class="nav-icon">♜</span> Court &amp; Crown</button>
+        <button class="nav-item" data-view="family"><span class="nav-icon">♡</span> House &amp; Heirs</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="season-card"><span class="season-icon">☼</span><div><b id="dateText">Early Summer, 1187</b><small id="weatherText">Dry winds · clear skies</small></div></div><div class="tiny-quote">“Fortune favors the bold<br>and buries the unready.”<span>— Old Levantine saying</span></div></div>
+    </aside>
+    <section class="main-panel">
+      <div class="view-head"><div><div class="eyebrow" id="viewKicker">A WORLD IN MOTION</div><h2 id="viewTitle">The Levant</h2><p id="viewSub">Choose your road. Every path has a price.</p></div><div class="location-pill"><span class="pin">⌖</span><div><small>YOU ARE IN</small><b id="locationLabel">Acre</b></div><span class="chev">⌄</span></div></div>
+      <div id="viewContent"></div>
+    </section>
+    <aside class="right-rail">
+      <div class="day-card"><div><span class="eyebrow">YOUR STORY</span><strong id="dayCount">DAY 01</strong></div><span class="sun-mark">☼</span></div>
+      <section class="right-section"><div class="section-head"><h3>In the wind</h3><span class="live-label"><i></i> LIVE</span></div><div class="world-news" id="worldNews"></div></section>
+      <section class="right-section journal-section"><div class="section-head"><h3>Field journal</h3><button class="text-btn" id="clearJournal">Clear</button></div><div id="journal" class="journal"></div></section>
+      <div class="hint-card"><span>✦</span><p id="hintText">A good name travels farther than a full purse.</p></div>
+    </aside>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<div class="creator-screen" id="creatorScreen">
+  <div class="creator-backdrop"></div><div class="creator-wrap"><div class="creator-brand"><span>✣</span> THRONE <i>&amp;</i> DUST</div><div class="creator-topline">A LIFE IN THE LEVANT · 1187 AD</div>
+    <div class="creator-card"><div class="creator-left"><div class="eyebrow">THE WORLD IS WIDE OPEN</div><h1>Make a name<br>for <em>yourself.</em></h1><p>In a land divided by crowns and conviction, your story belongs to you. Take up a sword, follow the coin, or build a house that will outlive you.</p><div class="creator-flavor"><span>✦</span><span>One life. A thousand roads.</span></div></div>
+      <form class="creator-form" id="createForm"><label class="field-label" for="nameInput">WHAT SHALL THEY CALL YOU?</label><input id="nameInput" maxlength="20" value="Aveline" autocomplete="off" required><label class="field-label">CHOOSE YOUR BEGINNING</label><div class="origin-options">
+        <label class="origin-option selected"><input type="radio" name="origin" value="sellsword" checked><span class="origin-glyph">⚔</span><span><b>The sellsword</b><small>Steel in hand, nothing owed. +Combat, +Health</small></span><i>↗</i></label>
+        <label class="origin-option"><input type="radio" name="origin" value="merchant"><span class="origin-glyph">◈</span><span><b>The merchant's child</b><small>A keen eye for value. +Coin, +Trade</small></span><i>↗</i></label>
+        <label class="origin-option"><input type="radio" name="origin" value="noble"><span class="origin-glyph">♜</span><span><b>The fallen noble</b><small>A name, if not a fortune. +Renown, +Influence</small></span><i>↗</i></label>
+      </div><button class="begin-btn" type="submit">BEGIN YOUR STORY <span>→</span></button><div class="creator-note">Your choices shape the chronicle. There is no single way to rule.</div></form>
+    </div><div class="creator-footer"><span>THE AGE OF KINGS &amp; CRUSADERS</span><span>✧ &nbsp; A SANDBOX ROLEPLAYING GAME &nbsp; ✧</span></div>
+  </div>
+</div>
+<div id="modalRoot"></div>
+<script src="game.js"></script>
+</body></html>
